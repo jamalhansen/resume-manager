@@ -8,6 +8,7 @@ from local_first_common.providers.base import BaseProvider
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "strategist.txt"
 
+
 def load_prompt():
     with open(PROMPT_PATH) as f:
         content = f.read()
@@ -16,7 +17,10 @@ def load_prompt():
     user_template = user_part.strip()
     return system_prompt, user_template
 
-def strategize(selection, target_questions, provider_name="anthropic", model=None, provider: BaseProvider | None = None):
+
+def strategize(
+    selection, target_questions, provider_name="anthropic", model=None, provider: BaseProvider | None = None
+):
     system_prompt, user_template = load_prompt()
 
     template = Template(user_template)
@@ -36,7 +40,7 @@ def strategize(selection, target_questions, provider_name="anthropic", model=Non
             response = response.split("```")[1].split("```")[0].strip()
 
         result = json.loads(response)
-    except Exception as e:  # noqa: BLE001 - json.loads plus string slicing above can fail several ways (JSONDecodeError, IndexError); all convert to the same domain error
-        raise ValueError(f"Failed to parse strategist response: {e}\nResponse: {response}")
+    except Exception as e:  # json.loads plus string slicing above can fail several ways (JSONDecodeError, IndexError); all convert to the same domain error
+        raise ValueError(f"Failed to parse strategist response: {e}\nResponse: {response}") from e
 
     return result

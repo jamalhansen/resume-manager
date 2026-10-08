@@ -4,6 +4,7 @@ A change of CLI framework must not change it. Runs the installed script against 
 database; LLM-backed and PDF-rendering paths are covered by their own tests, not here.
 Re-record deliberately with RECORD_CLI_CONTRACT=1.
 """
+
 import json
 import os
 import subprocess
@@ -51,8 +52,12 @@ SEQUENCE = [
 
 def _results(tmp: Path) -> list[dict]:
     (tmp / "jd.txt").write_text("A job description.")
-    env = {**os.environ, "RESUME_MANAGER_DB": str(tmp / "resume.db"), "EDITOR": "true",
-           "LOCAL_FIRST_TRACKING_DB": str(tmp / "tracking.duckdb")}
+    env = {
+        **os.environ,
+        "RESUME_MANAGER_DB": str(tmp / "resume.db"),
+        "EDITOR": "true",
+        "LOCAL_FIRST_TRACKING_DB": str(tmp / "tracking.duckdb"),
+    }
     out = []
     for argv in SEQUENCE:
         args = [a.replace("{T}", str(tmp)).replace("{E}", str(ECV)) for a in argv]

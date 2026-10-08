@@ -8,19 +8,8 @@ from resume_manager.generate.curator import curate
 def test_curate_mocked():
     mock_response = {
         "rationale": "Test selection",
-        "jobs": [
-            {
-                "job_id": 1,
-                "bullets": [10, 11],
-                "rationale": "Relevant"
-            }
-        ],
-        "skills": [
-            {
-                "skill_id": 1,
-                "rationale": "Key skill"
-            }
-        ]
+        "jobs": [{"job_id": 1, "bullets": [10, 11], "rationale": "Relevant"}],
+        "skills": [{"skill_id": 1, "rationale": "Key skill"}],
     }
 
     provider = MockProvider(response=json.dumps(mock_response))

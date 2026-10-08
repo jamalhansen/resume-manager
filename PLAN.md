@@ -404,8 +404,8 @@ class BaseProvider(ABC):
 # providers/__init__.py
 PROVIDERS = {
     "anthropic": AnthropicProvider,
-    "gemini":    GeminiProvider,
-    "local":     LocalProvider,   # Ollama; fetches installed models from /api/tags
+    "gemini": GeminiProvider,
+    "local": LocalProvider,  # Ollama; fetches installed models from /api/tags
 }
 ```
 

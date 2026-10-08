@@ -19,6 +19,7 @@ not just a new fixture.
 
 Run from the repo root: uv run scripts/make_sample_ecv_fixture.py
 """
+
 import json
 from pathlib import Path
 

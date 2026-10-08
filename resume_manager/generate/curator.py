@@ -8,6 +8,7 @@ from local_first_common.providers.base import BaseProvider
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "curator.txt"
 
+
 def load_prompt():
     with open(PROMPT_PATH) as f:
         content = f.read()
@@ -15,6 +16,7 @@ def load_prompt():
     system_prompt = system_part.replace("SYSTEM:", "").strip()
     user_template = user_part.strip()
     return system_prompt, user_template
+
 
 def curate(jd, db_content, provider_name="anthropic", model=None, provider: BaseProvider | None = None):
     system_prompt, user_template = load_prompt()
@@ -43,31 +45,32 @@ def curate(jd, db_content, provider_name="anthropic", model=None, provider: Base
             response = response.split("```")[1].split("```")[0].strip()
 
         result = json.loads(response)
-    except Exception as e:  # noqa: BLE001 - json.loads plus string slicing above can fail several ways (JSONDecodeError, IndexError); all convert to the same domain error
-        raise ValueError(f"Failed to parse curator response: {e}\nResponse: {response}")
+    except Exception as e:  # json.loads plus string slicing above can fail several ways (JSONDecodeError, IndexError); all convert to the same domain error
+        raise ValueError(f"Failed to parse curator response: {e}\nResponse: {response}") from e
 
     return result
 
+
 def filter_content(all_content, selection):
     # Map of job_id -> [bullet_ids]
-    job_map = {j['job_id']: j['bullets'] for j in selection.get('jobs', [])}
+    job_map = {j["job_id"]: j["bullets"] for j in selection.get("jobs", [])}
     # List of skill_ids
-    selected_skill_ids = [s.get('skill_id') for s in selection.get('skills', []) if s.get('skill_id')]
+    selected_skill_ids = [s.get("skill_id") for s in selection.get("skills", []) if s.get("skill_id")]
 
     filtered_jobs = []
-    for job in all_content['jobs']:
-        if job['id'] in job_map:
+    for job in all_content["jobs"]:
+        if job["id"] in job_map:
             # Filter bullets
-            selected_bullet_ids = job_map[job['id']]
+            selected_bullet_ids = job_map[job["id"]]
             job_copy = job.copy()
-            job_copy['bullets'] = [b for b in job['bullets'] if b['id'] in selected_bullet_ids]
+            job_copy["bullets"] = [b for b in job["bullets"] if b["id"] in selected_bullet_ids]
             filtered_jobs.append(job_copy)
 
-    filtered_skills = [s for s in all_content['skills'] if s['id'] in selected_skill_ids]
+    filtered_skills = [s for s in all_content["skills"] if s["id"] in selected_skill_ids]
 
     return {
-        "profile": all_content['profile'],
+        "profile": all_content["profile"],
         "jobs": filtered_jobs,
         "skills": filtered_skills,
-        "education": all_content['education']
+        "education": all_content["education"],
     }
