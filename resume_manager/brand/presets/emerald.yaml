@@ -1,0 +1,11 @@
+# Everything visual comes from a brand file. Copy one, change it, and pass --brand my-brand.yaml.
+# accent is for bars and markers; accent_text is for words, so it must be dark enough to read on white.
+# header: bar, rule or band. headings: caps or plain. marker: square, round or dash. page: Letter or A4.
+name: emerald
+description: The jamalhansen.com look. Friendly sans, green bar, gold side rules
+page: Letter
+colors: {ink: "#16181d", muted: "#565b66", line: "#dfe3e8", accent: "#10b981", accent_text: "#047857", highlight: "#DFD150"}
+fonts:
+  heading: {family: "Plus Jakarta Sans", file: ../fonts/PlusJakartaSans.ttf}
+  body: {family: "Inter", file: ../fonts/Inter.ttf}
+style: {header: bar, headings: caps, marker: square, name_weight: 800, name_spacing: -0.035em}

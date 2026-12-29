@@ -1,188 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ profile.name }} - Resume</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #1d1e20;
-            --surface-color: #2e2e33;
-            --text-primary: #dadadb;
-            --text-secondary: #9b9c9d;
-            --emerald: #10b981;
-            --gold: #DFD150;
-        }
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 40px;
-            line-height: 1.5;
-        }
-        h1, h2, h3 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            margin: 0;
-        }
-        .header {
-            border-left: 3px solid var(--emerald);
-            padding-left: 20px;
-            margin-bottom: 40px;
-        }
-        .header h1 {
-            font-size: 42px;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-        }
-        .header p {
-            color: var(--text-secondary);
-            font-size: 18px;
-            margin-top: 5px;
-        }
-        .container {
-            display: flex;
-            gap: 50px;
-        }
-        .main {
-            flex: 3;
-        }
-        .sidebar {
-            flex: 2;
-        }
-        .section {
-            margin-bottom: 30px;
-        }
-        .section-title {
-            color: var(--emerald);
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            font-weight: 800;
-        }
-        .job {
-            margin-bottom: 25px;
-        }
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 5px;
-        }
-        .job-title {
-            font-size: 18px;
-            font-weight: 700;
-        }
-        .company {
-            color: var(--text-secondary);
-            font-size: 14px;
-        }
-        .date {
-            color: var(--text-secondary);
-            font-size: 12px;
-        }
-        .bullets {
-            padding-left: 20px;
-            margin-top: 10px;
-        }
-        .bullet {
-            margin-bottom: 8px;
-        }
-        .impact {
-            color: var(--gold);
-            font-weight: 500;
-        }
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            list-style: none;
-            padding: 0;
-        }
-        .skill-tag {
-            background-color: var(--surface-color);
-            color: var(--text-primary);
-            padding: 5px 12px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-        .edu-item {
-            margin-bottom: 15px;
-        }
-        .edu-inst {
-            font-weight: 700;
-            font-size: 14px;
-        }
-        .edu-detail {
-            color: var(--text-secondary);
-            font-size: 13px;
-        }
-    </style>
-</head>
-<body>
-    <div class="header">
-        <h1>{{ profile.name }}</h1>
-        <p>{{ profile.summary or 'Career Strategist & Technology Leader' }}</p>
-    </div>
-
-    <div class="container">
-        <div class="main">
-            <div class="section">
-                <div class="section-title">Experience</div>
-                {% for job in jobs %}
-                <div class="job">
-                    <div class="job-header">
-                        <span class="job-title">{{ job.role }}</span>
-                        <span class="date">{{ job.start_date }} — {{ job.end_date or 'PRESENT' }}</span>
-                    </div>
-                    <div class="company">{{ job.company }} // {{ job.location }}</div>
-                    <ul class="bullets">
-                        {% for bullet in job.bullets %}
-                        <li class="bullet">
-                            {{ bullet.content }}
-                            {% if bullet.impact_metric %}
-                            <span class="impact">[{{ bullet.impact_metric }}]</span>
-                            {% endif %}
-                        </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-
-        <div class="sidebar">
-            <div class="section">
-                <div class="section-title">Expertise</div>
-                <ul class="skill-list">
-                    {% for skill in skills %}
-                    <li class="skill-tag">{{ skill.name }}</li>
-                    {% endfor %}
-                </ul>
-            </div>
-
-            <div class="section">
-                <div class="section-title">Education</div>
-                {% for edu in education %}
-                <div class="edu-item">
-                    <div class="edu-inst">{{ edu.institution }}</div>
-                    <div class="edu-detail">{{ edu.degree }}{% if edu.field %} in {{ edu.field }}{% endif %} ({{ edu.year }})</div>
-                </div>
-                {% endfor %}
-            </div>
-
-            <div class="section">
-                <div class="section-title">Contact</div>
-                <div class="edu-detail">{{ profile.email }}</div>
-                <div class="edu-detail">{{ profile.phone }}</div>
-                <div class="edu-detail">{{ profile.location }}</div>
-                {% if profile.linkedin %}<div class="edu-detail">{{ profile.linkedin }}</div>{% endif %}
-            </div>
-        </div>
-    </div>
-</body>
-</html>
+{% extends "_base.html.j2" %}
+{% import "_parts.html.j2" as parts %}
+{% block css %}
+.header-band header { background: var(--accent-text); color: #fff; border: 0; padding: 1.15rem 1.3rem; }
+.header-band .headline, .header-band .contacts { color: #fff; }
+.header-rule header { border-left: 0; padding: 0 0 0.9rem; border-bottom: 0.2rem solid var(--accent); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding-left: 1.1rem; border-left: 0.34rem solid var(--accent); }
+h1 { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+.headline { font-family: var(--heading); font-size: 1.18rem; font-weight: 700; color: var(--accent-text); margin-top: 0.5rem; }
+.contacts { text-align: right; font-size: 0.85rem; line-height: 1.5; color: var(--muted); white-space: nowrap; }
+.summary { margin-top: 1.15rem; font-size: 1.04rem; line-height: 1.5; }
+.columns { display: grid; grid-template-columns: 1fr 2.05in; gap: 2.1rem; margin-top: 1.25rem; }
+h2 { font-size: 1rem; font-weight: 700; color: var(--accent-text); padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); margin-bottom: 0.8rem; }
+.job + .job { margin-top: 1.05rem; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+.dates { font-size: 0.83rem; color: var(--muted); white-space: nowrap; }
+.where { font-size: 0.9rem; color: var(--muted); margin-top: 0.08rem; }
+.company { font-weight: 600; color: var(--accent-text); }
+.job ul { margin-top: 0.35rem; }
+.job li { position: relative; padding-left: 0.95rem; margin-top: 0.24rem; }
+.job li::before { content: ""; position: absolute; left: 0.05rem; top: 0.52em; width: 0.32rem; height: 0.32rem; background: var(--accent); }
+aside section + section { margin-top: 1.4rem; }
+.item + .item { margin-top: 0.75rem; }
+.item-name { font-family: var(--heading); font-weight: 700; font-size: 0.95rem; line-height: 1.25; }
+.item-detail { font-size: 0.85rem; line-height: 1.42; color: var(--muted); margin-top: 0.12rem; }
+.strengths .item { border-left: 2px solid var(--highlight); padding-left: 0.65rem; }
+{% endblock %}
+{% block body %}
+<header>
+  <div><h1>{{ name }}</h1>{% if headline %}<p class="headline">{{ headline }}</p>{% endif %}</div>
+  <div class="contacts">{% for c in contacts %}<p>{% if c.href %}<a href="{{ c.href }}">{{ c.text }}</a>{% else %}{{ c.text }}{% endif %}</p>{% endfor %}</div>
+</header>
+{% if summary %}<p class="summary">{{ summary }}</p>{% endif %}
+<div class="columns">
+  <main><h2>Experience</h2>{{ parts.job_list(jobs) }}</main>
+  <aside>
+    {% if skills %}<section class="strengths"><h2>Strengths</h2>{% for s in skills %}<div class="item"><p class="item-name">{{ s.name }}</p>{% if s.description %}<p class="item-detail">{{ s.description }}</p>{% endif %}</div>{% endfor %}</section>{% endif %}
+    {% if education %}<section><h2>Education</h2>{% for e in education %}{{ parts.school(e) }}{% endfor %}</section>{% endif %}
+    {% if certifications %}<section><h2>Certifications</h2>{% for e in certifications %}{{ parts.school(e) }}{% endfor %}</section>{% endif %}
+    {% if extras %}<section><h2>Talks and projects</h2>{% for x in extras %}{{ parts.extra(x) }}{% endfor %}</section>{% endif %}
+    {% if volunteer %}<section><h2>Community</h2>{% for v in volunteer %}{{ parts.community(v) }}{% endfor %}</section>{% endif %}
+  </aside>
+</div>
+{% endblock %}

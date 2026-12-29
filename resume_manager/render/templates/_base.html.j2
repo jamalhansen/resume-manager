@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ name }}{% if headline %}, {{ headline }}{% endif %}</title>
+<style>
+{% for role, font in brand.fonts.items() %}
+@font-face { font-family: "{{ font.family }}"; src: url("{{ font.file | file_url }}"); font-weight: 200 900; }
+{% endfor %}
+:root {
+  --ink: {{ brand.colors.ink }}; --muted: {{ brand.colors.muted }}; --line: {{ brand.colors.line }};
+  --accent: {{ brand.colors.accent }}; --accent-text: {{ brand.colors.accent_text }}; --highlight: {{ brand.colors.highlight }};
+  --heading: "{{ brand.fonts.heading.family }}", Helvetica, sans-serif; --body: "{{ brand.fonts.body.family }}", Helvetica, sans-serif;
+  font-size: {{ size }}pt;
+}
+@page { size: {{ brand.page }}; margin: 0.5in 0.6in; }
+html { background: #fff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--body); color: var(--ink); font-size: 0.95rem; line-height: 1.42;
+  font-variant-ligatures: none; -webkit-print-color-adjust: exact;
+}
+h1, h2, h3 { font-family: var(--heading); line-height: 1.15; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+b { font-weight: 650; }
+h2, .job-head { break-after: avoid; }
+li, .item { break-inside: avoid; }
+li, .summary, .item-detail { text-wrap: pretty; }
+.contacts-row { display: flex; flex-wrap: wrap; column-gap: 1.1rem; }
+.contact { white-space: nowrap; }
+{% block css %}{% endblock %}
+h1 { font-weight: {{ style.name_weight }}; letter-spacing: {{ style.name_spacing }}; }
+.headings-caps h2 { font-size: 0.8rem; letter-spacing: 0.13em; text-transform: uppercase; }
+.marker-round .job li::before { border-radius: 50%; }
+.marker-dash .job li::before { width: 0.55rem; height: 0.12rem; top: 0.66em; }
+</style>
+</head>
+<body class="{% block body_class %}header-{{ style.header }} headings-{{ style.headings }} marker-{{ style.marker }}{% endblock %}">
+{% block body %}{% endblock %}
+</body>
+</html>

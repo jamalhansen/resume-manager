@@ -8,7 +8,10 @@ from unittest.mock import patch
 import duckdb
 from local_first_common.testing import MockProvider
 
-from resume_manager.generate import curator, strategist
+from resume_manager.generate import tailor as tailoring
+from resume_manager.intake import collect as collecting
+
+CONTENT = {"profile": {}, "jobs": [], "skills": [], "education": [], "volunteer": [], "extras": []}
 
 
 def _resume_manager_rows() -> int:
@@ -25,25 +28,21 @@ def _resume_manager_rows() -> int:
         con.close()
 
 
-def test_curate_resolves_provider_with_tool_name():
-    mock = MockProvider(response=json.dumps({"rationale": "r", "jobs": [], "skills": []}))
-    with patch.object(curator, "resolve_provider", return_value=mock) as resolve:
-        curator.curate("some JD", {"jobs": []})
+def test_tailor_resolves_provider_with_tool_name():
+    mock = MockProvider(response=json.dumps({"role": "x", "jobs": []}))
+    with patch.object(tailoring, "resolve_provider", return_value=mock) as resolve:
+        tailoring.tailor("some JD", CONTENT)
     assert resolve.call_args.kwargs["tool_name"] == "resume-manager"
 
 
-def test_strategize_resolves_provider_with_tool_name():
-    mock = MockProvider(response=json.dumps({"recommendations": "x", "ordered_jobs": [], "question_mappings": []}))
-    with patch.object(strategist, "resolve_provider", return_value=mock) as resolve:
-        strategist.strategize({"jobs": []}, ["a question"])
+def test_collect_resolves_provider_with_tool_name():
+    mock = MockProvider(response=json.dumps({"entries": []}))
+    with patch.object(collecting, "resolve_provider", return_value=mock) as resolve:
+        collecting.collect("some notes", CONTENT)
     assert resolve.call_args.kwargs["tool_name"] == "resume-manager"
 
 
 def test_llm_calls_are_not_double_logged_by_the_tool():
     before = _resume_manager_rows()
-    curator.curate(
-        "some JD",
-        {"jobs": []},
-        provider=MockProvider(response=json.dumps({"rationale": "r", "jobs": [], "skills": []})),
-    )
+    tailoring.tailor("some JD", CONTENT, provider=MockProvider(response=json.dumps({"role": "x", "jobs": []})))
     assert _resume_manager_rows() == before

@@ -1,0 +1,8 @@
+name: chambers
+description: Formal and quiet. Old-style book serif, dark plum
+page: Letter
+colors: {ink: "#1f1a24", muted: "#5c5563", line: "#e0dbe4", accent: "#5b2a6e", accent_text: "#5b2a6e", highlight: "#c9b3d3"}
+fonts:
+  heading: {family: "EB Garamond", file: ../fonts/EBGaramond.ttf}
+  body: {family: "Source Sans 3", file: ../fonts/SourceSans3.ttf}
+style: {header: rule, headings: caps, marker: round, name_weight: 600, name_spacing: -0.01em}

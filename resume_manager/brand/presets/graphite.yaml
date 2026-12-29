@@ -1,0 +1,8 @@
+name: graphite
+description: No color at all. Swiss sans in black and gray
+page: Letter
+colors: {ink: "#111111", muted: "#595959", line: "#d4d4d4", accent: "#111111", accent_text: "#111111", highlight: "#bdbdbd"}
+fonts:
+  heading: {family: "Libre Franklin", file: ../fonts/LibreFranklin.ttf}
+  body: {family: "Libre Franklin", file: ../fonts/LibreFranklin.ttf}
+style: {header: rule, headings: caps, marker: dash, name_weight: 800, name_spacing: -0.03em}

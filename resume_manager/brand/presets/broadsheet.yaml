@@ -1,0 +1,8 @@
+name: broadsheet
+description: Editorial. Newspaper serif with deep red
+page: Letter
+colors: {ink: "#1c1917", muted: "#5f5852", line: "#e2ddd6", accent: "#9f1d35", accent_text: "#8f1a30", highlight: "#d8b4a0"}
+fonts:
+  heading: {family: "Newsreader", file: ../fonts/Newsreader.ttf}
+  body: {family: "Figtree", file: ../fonts/Figtree.ttf}
+style: {header: rule, headings: plain, marker: dash, name_weight: 600, name_spacing: -0.02em}

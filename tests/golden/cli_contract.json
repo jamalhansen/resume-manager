@@ -3,28 +3,18 @@
     "argv": [
       "status"
     ],
-    "exit": 0,
-    "stdout": "Database does not exist at <TMP>/resume.db. Run 'init' first.\n",
-    "stderr": ""
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Error: no database at <TMP>/resume.db. Run 'init' first.\n"
   },
   {
     "argv": [
       "list",
       "jobs"
     ],
-    "exit": 0,
-    "stdout": "Database does not exist at <TMP>/resume.db. Run 'init' first.\n",
-    "stderr": ""
-  },
-  {
-    "argv": [
-      "generate",
-      "{T}/jd.txt",
-      "--dry-run"
-    ],
-    "exit": 0,
-    "stdout": "Database does not exist at <TMP>/resume.db. Run 'init' first.\n",
-    "stderr": ""
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Error: no database at <TMP>/resume.db. Run 'init' first.\n"
   },
   {
     "argv": [
@@ -32,7 +22,7 @@
       "init"
     ],
     "exit": 0,
-    "stdout": "Initializing database at <TMP>/resume.db\nDatabase initialized at <TMP>/resume.db\n",
+    "stdout": "Database initialized at <TMP>/resume.db\n",
     "stderr": ""
   },
   {
@@ -40,7 +30,7 @@
       "status"
     ],
     "exit": 0,
-    "stdout": "Database: <TMP>/resume.db\n  Profile: 0 records\n  Jobs: 0 records\n  Bullets: 0 records\n  Skills: 0 records\n  Education: 0 records\n  Volunteer: 0 records\n  Resume_log: 0 records\n",
+    "stdout": "Database: <TMP>/resume.db\n  Profile: 0 records\n  Jobs: 0 records\n  Bullets: 0 records\n  Skills: 0 records\n  Education: 0 records\n  Volunteer: 0 records\n  Extras: 0 records\n  Resume_log: 0 records\n",
     "stderr": ""
   },
   {
@@ -50,7 +40,7 @@
       "{E}"
     ],
     "exit": 0,
-    "stdout": "Imported from <FIXTURES>/sample_ecv.pdf\n",
+    "stdout": "Imported <FIXTURES>/sample_ecv.pdf: 1 profile, 1 jobs, 3 bullets, 2 skills, 1 education, 1 volunteer\n",
     "stderr": ""
   },
   {
@@ -61,7 +51,7 @@
       "{E}"
     ],
     "exit": 0,
-    "stdout": "Importing EnhancCV PDF from <FIXTURES>/sample_ecv.pdf\nImported from <FIXTURES>/sample_ecv.pdf\n",
+    "stdout": "Imported <FIXTURES>/sample_ecv.pdf: 7 duplicates skipped\n",
     "stderr": ""
   },
   {
@@ -69,7 +59,7 @@
       "status"
     ],
     "exit": 0,
-    "stdout": "Database: <TMP>/resume.db\n  Profile: 1 records\n  Jobs: 1 records\n  Bullets: 4 records\n  Skills: 4 records\n  Education: 2 records\n  Volunteer: 0 records\n  Resume_log: 0 records\n",
+    "stdout": "Database: <TMP>/resume.db\n  Profile: 1 records\n  Jobs: 1 records\n  Bullets: 3 records\n  Skills: 2 records\n  Education: 1 records\n  Volunteer: 1 records\n  Extras: 0 records\n  Resume_log: 0 records\n",
     "stderr": ""
   },
   {
@@ -87,7 +77,7 @@
       "bullets"
     ],
     "exit": 0,
-    "stdout": "[1] (Job 1) Led a team of 5 to deliver X.\n[2] (Job 1) Improved performance by 30%.\n[3] (Job 1) Led a team of 5 to deliver X.\n[4] (Job 1) Improved performance by 30%.\n",
+    "stdout": "[1] (Job 1) Ran the data & platform group\n[2] (Job 1) Led a team of 5 to deliver X.\n[3] (Job 1) Improved performance by 30%.\n",
     "stderr": ""
   },
   {
@@ -98,7 +88,7 @@
       "1"
     ],
     "exit": 0,
-    "stdout": "[1] Led a team of 5 to deliver X.\n[2] Improved performance by 30%.\n[3] Led a team of 5 to deliver X.\n[4] Improved performance by 30%.\n",
+    "stdout": "[1] Ran the data & platform group\n[2] Led a team of 5 to deliver X.\n[3] Improved performance by 30%.\n",
     "stderr": ""
   },
   {
@@ -107,7 +97,7 @@
       "skills"
     ],
     "exit": 0,
-    "stdout": "[1] Python (technical)\n[2] SQL (technical)\n[3] Python (technical)\n[4] SQL (technical)\n",
+    "stdout": "[1] Python (None)\n[2] SQL (None)\n",
     "stderr": ""
   },
   {
@@ -116,7 +106,7 @@
       "education"
     ],
     "exit": 0,
-    "stdout": "[1] State University - B.S. (2019)\n[2] State University - B.S. (2019)\n",
+    "stdout": "[1] State University - BS - Computer Science (None)\n",
     "stderr": ""
   },
   {
@@ -126,6 +116,39 @@
     ],
     "exit": 0,
     "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "pool"
+    ],
+    "exit": 0,
+    "stdout": "Senior Engineer, Tech Corp (2020-01 to 2023-01)\n  [1] Ran the data & platform group\n  [2] Led a team of 5 to deliver X.\n  [3] Improved performance by 30%.\n\nStrengths\n  [1] Python: Ten years\n  [2] SQL: Every day\n\nEducation and certifications\n  [1] BS - Computer Science, State University\n\nCommunity\n  [1] Mentor, Code Club\n\n7 entries\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "pool",
+      "sql"
+    ],
+    "exit": 0,
+    "stdout": "Strengths\n  [2] SQL: Every day\n\n1 entry\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "brands"
+    ],
+    "exit": 0,
+    "stdout": "emerald     The jamalhansen.com look. Friendly sans, green bar, gold side rules\nbroadsheet  Editorial. Newspaper serif with deep red\nchambers    Formal and quiet. Old-style book serif, dark plum\ngraphite    No color at all. Swiss sans in black and gray\nledger      Traditional banking. Bookish serif, navy, a ruled header\nsignal      Modern tech. Geometric sans, solid blue header block\nterra       Warm and approachable. Round sans, clay header block\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "gaps"
+    ],
+    "exit": 0,
+    "stdout": "- Profile has no summary.\n- Nothing after 2023-01.\n",
     "stderr": ""
   },
   {
@@ -195,9 +218,9 @@
       "{T}/missing-jd.txt",
       "--dry-run"
     ],
-    "exit": 0,
-    "stdout": "Error: Job description file not found: <TMP>/missing-jd.txt\n",
-    "stderr": ""
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Error: job posting not found: <TMP>/missing-jd.txt\n"
   },
   {
     "argv": [
@@ -214,9 +237,9 @@
       "{T}/other.db",
       "status"
     ],
-    "exit": 0,
-    "stdout": "Database does not exist at <TMP>/other.db. Run 'init' first.\n",
-    "stderr": ""
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Error: no database at <TMP>/other.db. Run 'init' first.\n"
   },
   {
     "argv": [
@@ -235,7 +258,7 @@
       "status"
     ],
     "exit": 0,
-    "stdout": "Database: <TMP>/other.db\n  Profile: 0 records\n  Jobs: 0 records\n  Bullets: 0 records\n  Skills: 0 records\n  Education: 0 records\n  Volunteer: 0 records\n  Resume_log: 0 records\n",
+    "stdout": "Database: <TMP>/other.db\n  Profile: 0 records\n  Jobs: 0 records\n  Bullets: 0 records\n  Skills: 0 records\n  Education: 0 records\n  Volunteer: 0 records\n  Extras: 0 records\n  Resume_log: 0 records\n",
     "stderr": ""
   },
   {

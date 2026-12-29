@@ -1,0 +1,8 @@
+name: signal
+description: Modern tech. Geometric sans, solid blue header block
+page: Letter
+colors: {ink: "#111827", muted: "#4b5563", line: "#dbe1ea", accent: "#2563eb", accent_text: "#1d4ed8", highlight: "#93b4f5"}
+fonts:
+  heading: {family: "Space Grotesk", file: ../fonts/SpaceGrotesk.ttf}
+  body: {family: "Inter", file: ../fonts/Inter.ttf}
+style: {header: band, headings: caps, marker: square, name_weight: 700, name_spacing: -0.03em}

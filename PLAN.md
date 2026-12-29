@@ -1,5 +1,8 @@
 # Resume Manager -- Implementation Plan
 
+> **History, not the current design.** The tool was rebuilt on 2026-12-29. README.md describes how it works now;
+> this is the original plan, kept for its reasoning.
+
 > This document is the authoritative spec for the resume-manager CLI tool.
 > It is written to be followed by an AI implementer (Gemini) without requiring
 > major architectural decisions. All decisions are made here with rationale.

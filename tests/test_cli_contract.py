@@ -20,7 +20,6 @@ ECV = Path(__file__).parent / "fixtures" / "sample_ecv.pdf"
 SEQUENCE = [
     ["status"],
     ["list", "jobs"],
-    ["generate", "{T}/jd.txt", "--dry-run"],
     ["-v", "init"],
     ["status"],
     ["import", "--ecv", "{E}"],
@@ -32,6 +31,10 @@ SEQUENCE = [
     ["list", "skills"],
     ["list", "education"],
     ["list", "logs"],
+    ["pool"],
+    ["pool", "sql"],
+    ["brands"],
+    ["gaps"],
     ["list", "nothing"],
     ["list", "bullets", "--job-id", "x"],
     ["edit", "job"],
@@ -53,7 +56,7 @@ SEQUENCE = [
 def _results(tmp: Path) -> list[dict]:
     (tmp / "jd.txt").write_text("A job description.")
     env = {
-        **os.environ,
+        **{k: v for k, v in os.environ.items() if not k.startswith("RESUME_MANAGER_")},
         "RESUME_MANAGER_DB": str(tmp / "resume.db"),
         "EDITOR": "true",
         "LOCAL_FIRST_TRACKING_DB": str(tmp / "tracking.duckdb"),

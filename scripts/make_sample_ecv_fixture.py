@@ -1,21 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate tests/fixtures/sample_ecv.pdf.
+"""Regenerate tests/fixtures/sample_ecv.pdf: an invented person in the layout real Enhancv PDFs use.
 
-The file was referenced by tests/test_cli.py but never committed, so
-test_cli_import_ecv and test_cli_generate_dry_run always failed with
-FileNotFoundError. This script builds a minimal PDF carrying the same
-'/ecv-data' metadata EnhancCV's real export uses, so it exercises
-resume_manager.intake.enhancv.extract_enhancv_data's actual decode path.
-
-That decode path has a real quirk worth documenting here since nothing else
-does: pypdf round-trips a metadata string containing at least one non-ASCII
-character correctly, but for a *pure-ASCII* JSON payload it silently returns
-garbage from `raw.encode('latin1').decode('utf-16')` (no exception -- the
-byte-pair reinterpretation just succeeds on nonsense). extract_enhancv_data
-depends on the UnicodeEncodeError from a non-ASCII character to fall back to
-the raw string, so this fixture's summary field deliberately includes an
-em dash. A pure-ASCII payload would need extract_enhancv_data itself fixed,
-not just a new fixture.
+The first version of this fixture used an invented layout, so the import passed its tests and
+could not read one real resume. The shape here was taken from five real exports (2022 and 2023).
 
 Run from the repo root: uv run scripts/make_sample_ecv_fixture.py
 """
@@ -30,46 +17,39 @@ OUT_PATH = Path(__file__).parent.parent / "tests" / "fixtures" / "sample_ecv.pdf
 PAYLOAD = {
     "header": {
         "name": "Jane Doe",
+        "title": "Engineering Lead",
         "email": "jane@example.com",
         "phone": "555-1234",
         "location": "Remote",
-        "links": [
-            {"title": "LinkedIn", "url": "https://linkedin.com/in/janedoe"},
-        ],
-        # Em dash is deliberate -- see module docstring.
-        "summary": "Senior engineer — test fixture profile.",
+        "link": "https://linkedin.com/in/janedoe",
+        "extraLink": "",
     },
     "sections": [
         {
-            "type": "ExperienceSection",
+            "record": "ExperienceSection",
             "items": [
                 {
-                    "company": {"text": "Tech Corp"},
-                    "role": {"text": "Senior Engineer"},
-                    "startDate": "2020-01",
-                    "endDate": "2023-01",
+                    "position": "Senior Engineer",
+                    "workplace": "Tech Corp",
+                    "description": "Ran the data &amp; platform group",
                     "location": "Remote",
-                    "description": [
-                        {"text": "Led a team of 5 to deliver X."},
-                        {"text": "Improved performance by 30%."},
-                    ],
+                    # months count from 0, so this is January 2020 to January 2023
+                    "dateRange": {"fromYear": 2020, "fromMonth": 0, "toYear": 2023, "toMonth": 0, "isOngoing": False},
+                    "bullets": ["Led a team of 5 to deliver X.", "Improved performance by 30%.", ""],
                 }
             ],
         },
         {
-            "type": "TalentSection",
-            "items": [{"text": "Python"}, {"text": "SQL"}],
+            "record": "TalentSection",
+            "items": [{"title": "Python", "description": "Ten years"}, {"title": "SQL", "description": "Every day"}],
         },
         {
-            "type": "EducationSection",
-            "items": [
-                {
-                    "institution": "State University",
-                    "degree": "B.S.",
-                    "field": "Computer Science",
-                    "year": "2019",
-                }
-            ],
+            "record": "EducationSection",
+            "items": [{"institution": "State University", "degree": "BS - Computer Science", "dateRange": {}}],
+        },
+        {
+            "record": "VolunteerSection",
+            "items": [{"institution": "Code Club", "role": "Mentor", "description": "", "dateRange": {}}],
         },
     ],
 }

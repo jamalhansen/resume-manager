@@ -1,70 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ profile.name }} - Resume</title>
-    <style>
-        body { font-family: sans-serif; margin: 0; padding: 40px; color: #333; }
-        .header { text-align: center; margin-bottom: 30px; }
-        .header h1 { margin: 0; font-size: 28px; }
-        .header p { margin: 5px 0; color: #666; }
-        .container { display: flex; gap: 40px; }
-        .main { flex: 2; }
-        .sidebar { flex: 1; }
-        .section-title { font-size: 18px; border-bottom: 2px solid #333; padding-bottom: 5px; margin-bottom: 15px; text-transform: uppercase; }
-        .job { margin-bottom: 20px; }
-        .job-header { display: flex; justify-content: space-between; align-items: baseline; }
-        .job-title { font-weight: bold; font-size: 16px; }
-        .company { font-style: italic; color: #555; }
-        .date { color: #888; font-size: 14px; }
-        .bullets { margin-top: 5px; padding-left: 20px; }
-        .bullet { margin-bottom: 3px; }
-        .skill-list { list-style: none; padding: 0; }
-        .skill { margin-bottom: 5px; }
-    </style>
-</head>
-<body>
-    <div class="header">
-        <h1>{{ profile.name }}</h1>
-        <p>{{ profile.location }} | {{ profile.email }} | {{ profile.phone }}</p>
-        {% if profile.linkedin %}<p>{{ profile.linkedin }}</p>{% endif %}
-    </div>
-
-    <div class="container">
-        <div class="main">
-            <div class="section-title">Experience</div>
-            {% for job in jobs %}
-            <div class="job">
-                <div class="job-header">
-                    <span class="job-title">{{ job.role }}</span>
-                    <span class="date">{{ job.start_date }} - {{ job.end_date or 'Present' }}</span>
-                </div>
-                <div class="company">{{ job.company }} | {{ job.location }}</div>
-                <ul class="bullets">
-                    {% for bullet in job.bullets %}
-                    <li class="bullet">{{ bullet.content }}</li>
-                    {% endfor %}
-                </ul>
-            </div>
-            {% endfor %}
-        </div>
-
-        <div class="sidebar">
-            <div class="section-title">Skills</div>
-            <ul class="skill-list">
-                {% for skill in skills %}
-                <li class="skill">{{ skill.name }}</li>
-                {% endfor %}
-            </ul>
-
-            <div class="section-title">Education</div>
-            {% for edu in education %}
-            <div class="edu">
-                <div class="job-title">{{ edu.institution }}</div>
-                <p>{{ edu.degree }}{% if edu.field %} in {{ edu.field }}{% endif %} ({{ edu.year }})</p>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</body>
-</html>
+{% extends "_base.html.j2" %}
+{% import "_parts.html.j2" as parts %}
+{# One column, black on white, standard headings: for application forms that parse the file. #}
+{% block body_class %}{% endblock %}
+{% block css %}
+body { color: #000; line-height: 1.38; }
+h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; }
+.headline { font-size: 1.05rem; font-weight: 600; margin-top: 0.15rem; }
+.contacts { font-size: 0.9rem; margin-top: 0.3rem; }
+section { margin-top: 0.95rem; }
+h2 { font-size: 1rem; font-weight: 700; border-bottom: 1px solid #000; padding-bottom: 0.2rem; margin-bottom: 0.5rem; }
+.job + .job { margin-top: 0.75rem; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; }
+h3 { font-size: 1.02rem; font-weight: 700; }
+.job ul { margin-top: 0.15rem; }
+.job li { padding-left: 1.1rem; position: relative; margin-top: 0.12rem; }
+.job li::before { content: "•"; position: absolute; left: 0.25rem; }
+b { font-weight: inherit; }
+{% endblock %}
+{% block body %}
+<header>
+  <h1>{{ name }}</h1>
+  {% if headline %}<p class="headline">{{ headline }}</p>{% endif %}
+  <p class="contacts contacts-row">{{ parts.contacts_row(contacts) }}</p>
+</header>
+{% if summary %}<section><h2>Summary</h2><p>{{ summary }}</p></section>{% endif %}
+{% if skills %}<section><h2>Skills</h2><p>{% for s in skills %}{{ s.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p></section>{% endif %}
+<section><h2>Experience</h2>{{ parts.job_list(jobs) }}</section>
+{% if education %}<section><h2>Education</h2>{% for e in education %}<p class="item">{% if e.degree %}{{ e.degree }}{% if e.field %}, {{ e.field }}{% endif %}, {% endif %}{{ e.institution }}{% if e.year %}, {{ e.year }}{% endif %}</p>{% endfor %}</section>{% endif %}
+{% if certifications %}<section><h2>Certifications</h2>{% for e in certifications %}<p class="item">{{ e.degree }}, {{ e.institution }}</p>{% endfor %}</section>{% endif %}
+{% if extras %}<section><h2>Talks and projects</h2>{% for x in extras %}<p class="item">{{ [x.title, x.venue, x.year] | select | join(", ") }}</p>{% endfor %}</section>{% endif %}
+{% if volunteer %}<section><h2>Community</h2>{% for v in volunteer %}<p class="item">{{ v.role }}, {{ v.organization }}</p>{% endfor %}</section>{% endif %}
+{% endblock %}

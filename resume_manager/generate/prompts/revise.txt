@@ -1,0 +1,6 @@
+A headline or summary for a resume was rejected because it said something the career record does not support. Rewrite only the rejected fields so that every word is supported by the record. Fix the stated problem; keep what was good.
+
+- headline: at most 8 words, describing what the person is and does, pitched at the level of target_role when the record supports it. No job title they have not held.
+- summary: two or three sentences, at most 55 words, without "I". Use the record's own terms and numbers.
+
+Write plainly, with no em dashes. Leave a field empty if it was not rejected.

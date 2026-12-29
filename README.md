@@ -1,74 +1,95 @@
 # Resume Manager
 
-A command-line tool that maintains a structured database of professional experience and generates tailored, branded resume PDFs for specific roles.
+One pool of everything you've done, and a tailored, branded resume PDF for each role you apply for.
 
-## Features
+- **A pool, not a resume.** Jobs, accomplishments, talks, writing, projects and awards live in a local SQLite database. Each entry can carry topics, a strength score and where the claim came from.
+- **Tailored to a posting.** Claude picks, orders and lightly rewords your material for the role, and tells you what the posting asks for that your record doesn't show.
+- **It can't make things up.** Wording that adds a number, name or bigger claim is rejected and your own words are used. A review sheet shows every change next to the original.
+- **Seven looks, three layouts.** Change fonts, colors and style with one flag or one small file. The PDF text is checked to be readable by hiring software.
 
-- **Structured Data**: Store jobs, bullets, skills, and education in a local SQLite database.
-- **AI-Powered Curation**: Automatically selects the most relevant content for a specific job description.
-- **Branded Rendering**: Generates beautiful PDFs using HTML/CSS templates via Playwright.
-- **Import**: Easily import existing data from EnhancCV PDFs or LinkedIn data exports.
-- **Interactive Editing**: Edit records directly in your favorite text editor.
-
-## Installation
-
-1. Clone the repository.
-2. Install dependencies using `uv`:
-   ```bash
-   uv sync
-   ```
-3. Install Playwright browsers:
-   ```bash
-   make install-playwright
-   ```
-4. Initialize the database:
-   ```bash
-   uv run resume-manager init
-   ```
-
-## Usage
-
-### Import Data
+## Setup
 
 ```bash
-uv run resume-manager import --ecv path/to/resume.pdf
-uv run resume-manager import --linkedin path/to/linkedin-export.zip
+uv sync
+uv run playwright install chromium
+uv run resume-manager init
+uv run resume-manager demo --brand all      # see every look with an invented person
 ```
 
-### Generate a Resume
+## Fill the pool
 
 ```bash
-uv run resume-manager generate job-description.txt --template brand
+uv run resume-manager import --ecv ~/resumes           # one Enhancv PDF, or a folder of them
+uv run resume-manager import --linkedin export.zip     # LinkedIn data export
+uv run resume-manager add "Cut close time by 3 days" --job "tech corp" --tag finance
+uv run resume-manager add "Boring Kafka" --kind talk --venue "Data Day" --year 2024
+uv run resume-manager collect notes.txt                # loose notes or a voice transcript
 ```
 
-### Manage Data
+Importing several resumes merges repeats. `collect` writes `additions.yaml` for you to review, quoting the words each entry came from. Nothing enters the pool until you run `import --yaml additions.yaml`.
 
 ```bash
-uv run resume-manager list jobs
-uv run resume-manager list skills
-uv run resume-manager edit job 1
+uv run resume-manager pool                 # browse everything
+uv run resume-manager pool python --sources
+uv run resume-manager gaps                 # missing years, empty jobs, numbers that can't be right
+uv run resume-manager export career.yaml   # edit it all in one file, then import --yaml career.yaml
 ```
 
-### Demo Mode
+Set `hidden: 1` on an entry to keep it but never use it.
 
-Test the rendering with synthetic data:
+## Make a resume
+
 ```bash
-uv run resume-manager demo --template brand
+uv run resume-manager generate posting.txt
+uv run resume-manager generate posting.txt --brand ledger --template executive
+uv run resume-manager generate posting.txt --template all --target-questions "Biggest win?"
+uv run resume-manager generate             # a general resume, no AI
 ```
 
-## Configuration
+Each run makes a folder in `~/Documents/resume/tailored/` (or `$RESUME_MANAGER_OUTPUT`) with the PDF, `review.md`, the posting and `plan.json`. **Read `review.md` before you send anything.** To change wording or the look, edit `plan.json` and run `resume-manager render plan.json --brand signal`.
 
-Set the database path via environment variable:
+## Looks
+
+| `--brand` | Style |
+|---|---|
+| `emerald` | Default. Friendly sans, green bar, gold side rules |
+| `ledger` | Traditional banking. Bookish serif, navy, ruled header |
+| `chambers` | Formal and quiet. Old-style book serif, dark plum |
+| `broadsheet` | Editorial. Newspaper serif, deep red |
+| `graphite` | No color. Swiss sans in black and gray |
+| `signal` | Modern tech. Geometric sans, blue header block |
+| `terra` | Warm. Round sans, clay header block |
+
+| `--template` | Layout |
+|---|---|
+| `brand` | Two columns |
+| `executive` | One column, strengths first |
+| `compact` | Plain and dense, for strict application systems |
+
+For your own look, write only what differs:
+
+```yaml
+# my-brand.yaml
+base: ledger
+colors: {accent: "#7a1f3d", accent_text: "#7a1f3d"}
+style: {header: band, headings: caps, marker: dash}
+```
+
+Then `--brand my-brand.yaml`, or set `RESUME_MANAGER_BRAND`. `resume_manager/brand/presets/emerald.yaml` shows every setting. The fonts are bundled under the SIL Open Font License.
+
+## Privacy
+
+The database lives at `~/.local/share/resume-manager/resume.db`, outside this repository. `generate` with a posting and `collect` send work history (and the notes) to the model provider. They leave out the name, email, phone, address and links in your profile. Notes are sent as written, so take out anything private first. Everything else runs on your computer.
+
+The model needs `ANTHROPIC_API_KEY`; `--provider` and `--model` choose another.
+
+## Development
+
 ```bash
-export RESUME_MANAGER_DB=~/.local/share/resume-manager/resume.db
-```
-
-Set LLM API keys in a `.env` file:
-```
-ANTHROPIC_API_KEY=your-key
-GEMINI_API_KEY=your-key
+uv run pytest
+uvx ruff check . && uvx ruff format .
 ```
 
 ## License
 
-MIT
+MIT. Fonts: SIL Open Font License, in `resume_manager/brand/fonts/`.

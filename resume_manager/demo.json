@@ -1,0 +1,172 @@
+{
+  "profile": {
+    "name": "Alex Rivera",
+    "headline": "Engineering leader for data platforms",
+    "email": "alex.rivera@example.com",
+    "phone": "(555) 010-0142",
+    "location": "Austin, Texas",
+    "linkedin": "https://linkedin.com/in/alexrivera-example",
+    "github": "",
+    "website": "https://alexrivera.example.com",
+    "summary": "Engineering leader who builds data platforms and the teams that run them. Sixteen years from analyst to director, most of it in payments and logistics, where late or wrong data costs real money."
+  },
+  "jobs": [
+    {
+      "id": 1,
+      "company": "CloudScale Solutions",
+      "role": "Director of Engineering",
+      "alt_roles": [],
+      "start_date": "2021-03",
+      "end_date": null,
+      "location": "Austin, Texas",
+      "bullets": [
+        {
+          "id": 101,
+          "content": "Grew the platform group from 15 to 62 engineers across four teams while keeping yearly retention at 95%"
+        },
+        {
+          "id": 102,
+          "content": "Led the move from one shared application to 30 services, cutting release time from two weeks to two hours"
+        },
+        {
+          "id": 103,
+          "content": "Saved $4.2 million a year by retiring duplicate data pipelines and renegotiating storage contracts"
+        },
+        {
+          "id": 104,
+          "content": "Set up an incident review practice that brought repeat outages down 70% in the first year"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "company": "DataFlow",
+      "role": "Principal Engineer",
+      "alt_roles": [],
+      "start_date": "2018-06",
+      "end_date": "2021-02",
+      "location": "Remote",
+      "bullets": [
+        {
+          "id": 201,
+          "content": "Designed a streaming pipeline that handles 500,000 events a second for fraud scoring"
+        },
+        {
+          "id": 202,
+          "content": "Mentored ten senior engineers, four of whom moved into staff or lead roles"
+        },
+        {
+          "id": 203,
+          "content": "Wrote the data contract standard now used by every producing team"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "company": "Harbor Freight Analytics",
+      "role": "Senior Data Engineer",
+      "alt_roles": [],
+      "start_date": "2014-01",
+      "end_date": "2018-05",
+      "location": "San Antonio, Texas",
+      "bullets": [
+        {
+          "id": 301,
+          "content": "Rebuilt nightly shipment reporting so 1,200 dispatchers had numbers by 5 a.m. instead of noon"
+        },
+        {
+          "id": 302,
+          "content": "Automated reconciliation work that had taken a team of six two days a month"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "company": "Lone Star Credit Union",
+      "role": "Reporting Analyst",
+      "alt_roles": [],
+      "start_date": "2010-08",
+      "end_date": "2013-12",
+      "location": "San Antonio, Texas",
+      "bullets": [
+        {
+          "id": 401,
+          "content": "Built the branch scorecards used in monthly reviews at 40 locations"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": 1,
+      "name": "Platform strategy",
+      "description": "Turning a tangle of pipelines into a product other teams choose to use"
+    },
+    {
+      "id": 2,
+      "name": "Team building",
+      "description": "Hiring, coaching and promoting engineers at every level"
+    },
+    {
+      "id": 3,
+      "name": "Streaming data",
+      "description": "Kafka, Flink and the operations that keep them boring"
+    },
+    {
+      "id": 4,
+      "name": "Cost control",
+      "description": "Finding the spend nobody owns"
+    },
+    {
+      "id": 5,
+      "name": "Python and SQL",
+      "description": "Still reviews code every week"
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "institution": "University of Texas at San Antonio",
+      "degree": "BS",
+      "field": "Computer Science",
+      "year": "2010",
+      "is_certification": 0
+    },
+    {
+      "id": 2,
+      "institution": "Cloud Native Computing Foundation",
+      "degree": "Certified Kubernetes Administrator",
+      "field": "",
+      "year": "",
+      "is_certification": 1
+    }
+  ],
+  "volunteer": [
+    {
+      "id": 1,
+      "organization": "Alamo Youth Coding Club",
+      "role": "Mentor",
+      "description": ""
+    }
+  ],
+  "extras": [
+    {
+      "id": 1,
+      "kind": "talk",
+      "title": "Your Pipeline Is a Product",
+      "venue": "Texas Data Day",
+      "year": "2024",
+      "detail": "",
+      "url": ""
+    },
+    {
+      "id": 2,
+      "kind": "writing",
+      "title": "Boring Kafka",
+      "venue": "",
+      "year": "",
+      "detail": "A twelve-part series on running streams quietly",
+      "url": ""
+    }
+  ]
+}

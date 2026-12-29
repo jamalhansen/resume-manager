@@ -38,3 +38,7 @@ data/
 .vscode/
 .idea/
 .DS_Store
+
+# files made from your career data
+additions*.yaml
+career*.yaml

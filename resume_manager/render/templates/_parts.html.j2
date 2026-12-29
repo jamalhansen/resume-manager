@@ -1,0 +1,29 @@
+{% macro contacts_row(contacts) %}
+{% for c in contacts %}<span class="contact">{% if c.href %}<a href="{{ c.href }}">{{ c.text }}</a>{% else %}{{ c.text }}{% endif %}</span> {% endfor %}
+{% endmacro %}
+
+{% macro job_list(jobs) %}
+{% for job in jobs %}
+<div class="job">
+  <div class="job-head">
+    <h3>{{ job.title }}</h3><span class="dates">{{ job.dates }}</span>
+  </div>
+  <p class="where"><span class="company">{{ job.company }}</span>{% if job.location %}, {{ job.location }}{% endif %}</p>
+  {% if job.bullets %}<ul>{% for b in job.bullets %}<li>{{ b | metrics }}</li>{% endfor %}</ul>{% endif %}
+</div>
+{% endfor %}
+{% endmacro %}
+
+{% macro school(e) %}
+<div class="item"><p class="item-name">{{ e.degree or e.institution }}{% if e.field %}, {{ e.field }}{% endif %}</p>
+{% if e.degree %}<p class="item-detail">{{ e.institution }}{% if e.year %}, {{ e.year }}{% endif %}</p>{% endif %}</div>
+{% endmacro %}
+
+{% macro extra(x) %}
+<div class="item"><p class="item-name">{% if x.url %}<a href="{{ x.url }}">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</p>
+<p class="item-detail">{{ [x.venue, x.year] | select | join(", ") }}{% if x.detail and (x.venue or x.year) %}. {% endif %}{{ x.detail or "" }}</p></div>
+{% endmacro %}
+
+{% macro community(v) %}
+<div class="item"><p class="item-name">{{ v.role }}</p><p class="item-detail">{{ v.organization }}</p></div>
+{% endmacro %}

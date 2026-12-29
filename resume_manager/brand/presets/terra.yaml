@@ -1,0 +1,8 @@
+name: terra
+description: Warm and approachable. Round sans, clay header block
+page: Letter
+colors: {ink: "#231c18", muted: "#62574f", line: "#e6ded7", accent: "#b4532a", accent_text: "#9a4420", highlight: "#e3b89f"}
+fonts:
+  heading: {family: "Outfit", file: ../fonts/Outfit.ttf}
+  body: {family: "Figtree", file: ../fonts/Figtree.ttf}
+style: {header: band, headings: plain, marker: round, name_weight: 600, name_spacing: -0.02em}

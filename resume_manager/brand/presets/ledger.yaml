@@ -1,0 +1,8 @@
+name: ledger
+description: Traditional banking. Bookish serif, navy, a ruled header
+page: Letter
+colors: {ink: "#1a1d24", muted: "#555c69", line: "#d9dde4", accent: "#1f3a68", accent_text: "#1f3a68", highlight: "#a9b8d0"}
+fonts:
+  heading: {family: "Source Serif 4", file: ../fonts/SourceSerif4.ttf}
+  body: {family: "Source Sans 3", file: ../fonts/SourceSans3.ttf}
+style: {header: rule, headings: plain, marker: round, name_weight: 650, name_spacing: -0.015em}
