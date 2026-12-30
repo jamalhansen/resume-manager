@@ -69,6 +69,7 @@ def build_view(content: dict, plan: Plan) -> dict:
         "contacts": contacts,
         "jobs": jobs,
         "skills": [by_id["skills"][i] for i in plan.skill_ids],
+        "tools": [by_id["skills"][i]["name"] for i in plan.tool_ids],
         "education": [e for e in content["education"] if not e["is_certification"]],
         "certifications": [e for e in content["education"] if e["is_certification"]],
         "volunteer": [by_id["volunteer"][i] for i in plan.volunteer_ids],
@@ -82,6 +83,7 @@ def lines_to_find(view: dict) -> list[str]:
     for job in view["jobs"]:
         lines += [job["title"], job["company"], job["dates"], *job["bullets"]]
     lines += [s["name"] for s in view["skills"]]
+    lines += view["tools"]
     lines += [e["institution"] for e in view["education"] + view["certifications"]]
     lines += [v["organization"] for v in view["volunteer"]]
     lines += [x["title"] for x in view["extras"]]

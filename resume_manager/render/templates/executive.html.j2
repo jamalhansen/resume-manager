@@ -34,6 +34,7 @@ h3 { font-size: 1.12rem; font-weight: 700; }
 {% if skills %}<section><h2>Strengths</h2><div class="strengths">{% for s in skills %}<div class="item"><p class="item-name">{{ s.name }}</p>{% if s.description %}<p class="item-detail">{{ s.description }}</p>{% endif %}</div>{% endfor %}</div></section>{% endif %}
 <section><h2>Experience</h2>{{ parts.job_list(jobs) }}</section>
 <div class="foot">
+  {% if tools %}<section><h2>Tools</h2><p class="item-detail">{{ tools | join(", ") }}</p></section>{% endif %}
   {% if education %}<section><h2>Education</h2>{% for e in education %}{{ parts.school(e) }}{% endfor %}</section>{% endif %}
   {% if certifications %}<section><h2>Certifications</h2>{% for e in certifications %}{{ parts.school(e) }}{% endfor %}</section>{% endif %}
   {% if extras %}<section><h2>Talks and projects</h2>{% for x in extras %}{{ parts.extra(x) }}{% endfor %}</section>{% endif %}

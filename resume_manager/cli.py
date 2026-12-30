@@ -1,6 +1,5 @@
 import json
 import os
-import re
 import sys
 from datetime import date
 from enum import Enum
@@ -300,20 +299,11 @@ def gaps_cmd(ctx: typer.Context) -> None:
 
 
 def _render_all(template: Template, content: dict, plan, brand: str | None, pages: int, folder: Path, stem: str):
-    from .brand import load_brand
-    from .render.renderer import RenderError, render
-    from .render.view import build_view
+    from .generate.make import render_plan
+    from .render.renderer import RenderError
 
-    names = [t.value for t in Template if t is not Template.all] if template is Template.all else [template.value]
-    notes, written = [], []
     try:
-        look = load_brand(brand)
-        for name in names:
-            path = folder / (f"{stem} ({name}).pdf" if len(names) > 1 else f"{stem}.pdf")
-            found = render(name, build_view(content, plan), look, path, pages)
-            notes += [f"{name}: {n}" if len(names) > 1 else n for n in found]
-            written.append(path)
-            print(f"Wrote {path}")
+        written, notes = render_plan(content, plan, brand, template.value, pages, folder, stem, say=print)
     except (RenderError, ValueError, OSError) as e:
         raise _fail(str(e)) from e
     for note in notes:
@@ -337,24 +327,6 @@ def demo_cmd(
     for look in presets() if brand == "all" else [brand]:
         stem = f"Demo resume, {look}" if brand == "all" else "Demo resume"
         _render_all(template, content, untailored(content), look, pages, output, stem)
-
-
-def _slug(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50]
-
-
-def _file_stem(content: dict, role: str) -> str:
-    return re.sub(r"[/\\:*?\"<>|]+", " ", f"{content['profile'].get('name') or 'Resume'} - {role or 'Resume'}")[:90]
-
-
-def _new_folder(base: Path | None, label: str) -> Path:
-    base = base or Path(os.getenv("RESUME_MANAGER_OUTPUT", "~/Documents/resume/tailored")).expanduser()
-    name = f"{date.today():%Y-%m-%d}-{label or 'resume'}"  # noqa: DTZ011 - the local calendar date is the intent
-    folder, n = base / name, 2
-    while folder.exists():
-        folder, n = base / f"{name}-{n}", n + 1
-    folder.mkdir(parents=True)
-    return folder
 
 
 @app.command("generate", context_settings={"allow_extra_args": True})
@@ -385,9 +357,10 @@ def generate_cmd(
             typer.echo(f"Error: unexpected arguments: {' '.join(ctx.args)}", err=True)
             raise typer.Exit(2)
         target_questions = [*target_questions, *ctx.args]
-    from .db.queries import get_all_content, log_resume_generation
+    from .db.queries import get_all_content
+    from .generate.make import choose, make
     from .generate.review import review_markdown
-    from .generate.tailor import Tailored, tailor, untailored
+    from .render.renderer import RenderError
 
     conn = _connect(ctx)
     posting = ""
@@ -409,51 +382,26 @@ def generate_cmd(
         raise _fail(str(e)) from e
     if posting:
         print("Choosing and checking what goes on the resume...")
-        try:
-            tailored = tailor(posting, content, target_questions, pages, rewrite, provider, model)
-        except (RuntimeError, ValueError) as e:
-            raise _fail(f"tailoring failed: {e}") from e
-    else:
-        tailored = Tailored(plan=untailored(content))
-    plan = tailored.plan
-    if title:
-        plan.headline = title
-    if not plan.headline:
-        plan.headline = content["profile"].get("headline") or ""
-    if not plan.summary:
-        plan.summary = content["profile"].get("summary") or ""
+    try:
+        tailored = choose(content, posting, target_questions, pages, rewrite, provider, model, title)
+    except (RuntimeError, ValueError) as e:
+        raise _fail(f"tailoring failed: {e}") from e
 
     if dry_run:
         print(review_markdown(tailored, content, []))
         conn.close()
         return
 
-    folder = _new_folder(output, _slug(f"{plan.company} {plan.role}"))
-    (folder / "plan.json").write_text(
-        plan.model_dump_json(indent=2) + "\n"
-    )  # before the PDF, so a failure loses nothing
-    if posting:
-        (folder / "posting.txt").write_text(posting + "\n")
-    stem = _file_stem(content, plan.role if posting else "")
-    written, notes = _render_all(template, content, plan, brand, pages, folder, stem)
-    (folder / "review.md").write_text(review_markdown(tailored, content, notes))
-    print(f"Wrote {folder / 'review.md'}")
+    try:
+        made = make(conn, content, tailored, posting, brand, template.value, pages, output, say=print)
+    except (RenderError, ValueError, OSError) as e:
+        raise _fail(str(e)) from e
+    for note in made.notes:
+        print(f"  {note}")
     if tailored.rejected:
         print(f"{len(tailored.rejected)} rewording(s) said more than your record does, so your own words were kept.")
     if not tailored.checked_by_model:
         print("The second check failed to run, so no rewording was used. Try again for a tailored version.")
-
-    import hashlib
-
-    log_resume_generation(
-        conn,
-        job_title=plan.role,
-        company=plan.company,
-        template=template.value,
-        jd_hash=hashlib.sha256(posting.encode()).hexdigest(),
-        output_path=str(written[0]),
-        config_json=plan.model_dump_json(),
-    )
     conn.close()
 
 
@@ -469,6 +417,7 @@ def render_cmd(
     from pydantic import ValidationError
 
     from .db.queries import get_all_content
+    from .generate.make import file_stem
     from .generate.tailor import Plan
 
     conn = _connect(ctx)
@@ -481,7 +430,7 @@ def render_cmd(
             brand,
             pages,
             plan_file.parent,
-            _file_stem(content, "" if plan.role == "General" else plan.role),
+            file_stem(content, plan.role),
         )
     except (ValidationError, OSError) as e:
         raise _fail(f"can't read {plan_file}: {e}") from e
@@ -489,6 +438,23 @@ def render_cmd(
         raise _fail(f"the plan uses record {e}, which is no longer in the database (or is hidden)") from e
     finally:
         conn.close()
+
+
+@app.command("serve")
+def serve_cmd(
+    ctx: typer.Context,
+    lan: Annotated[bool, typer.Option("--lan", help="Let other devices on your network in, with a passcode")] = False,
+    port: Annotated[int, typer.Option("--port", help="Port to serve on")] = 8431,
+) -> None:
+    """Open the web page: make, edit and download resumes, and look after the pool"""
+    from .web.server import access, serve
+
+    db_path = ctx.obj["db_path"]
+    init_db(db_path)
+    if lan:
+        print(f"Passcode: in {access(db_path)[0]}")
+    print(f"Serving on http://localhost:{port}", flush=True)
+    serve(db_path, lan, port)
 
 
 @app.command("list")

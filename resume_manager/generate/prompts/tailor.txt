@@ -8,7 +8,7 @@ What to return:
 - headline: a short line for under their name that positions them for this role (at most 8 words). Pitch it at the level of the posting when the record supports that level (for example, "Analytics leader" for someone who has built and managed teams), and never undersell. Do not claim a job title they have not held.
 - summary: two or three sentences, at most 55 words, written without "I". Lead with what matters most to this employer. Every claim must come from the record.
 - jobs: one entry for every job. For each, title must be one of that job's titles, exactly. Choose bullets and put the most relevant first. Stay within bullet_budget in total. Give recent and relevant jobs the most; an old or unrelated job can have none.
-- skill_ids: the 4 to 6 most relevant, best first. volunteer_ids and extra_ids (talks, writing, projects, awards): at most 3 of each, and only where they add something this employer would value. Order extras most relevant first.
+- skill_ids: the 4 to 6 most relevant, best first. tool_ids: the tools (languages, software) worth naming for this role, best first, at most 10. volunteer_ids and extra_ids (talks, writing, projects, awards): at most 3 of each, and only where they add something this employer would value. Order extras most relevant first.
 - questions: 4 to 6 questions this resume is likely to prompt in an interview, each with answer_with: which experience to answer from. If interview_questions_they_want is not empty, choose and order bullets so those questions come up.
 - matched: requirements in the posting that the record supports, in the posting's own terms (short phrases).
 - missing: requirements in the posting that the record does not support. Be candid. The person needs to know.

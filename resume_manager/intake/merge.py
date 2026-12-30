@@ -66,13 +66,18 @@ def merge_profile(conn, counts: Counter, **values) -> None:
 def merge_job(
     conn, counts: Counter, company, role, start_date, end_date=None, location=None, bullets=(), source=None
 ) -> int:
-    company, role, start_date = clean(company), clean(role), normal_date(start_date)
+    company, role = clean(company), clean(role)
+    start_date, end_date = normal_date(start_date), normal_date(end_date)
     words = set(re.findall(r"[a-z0-9]+", company.lower())) - {"the", "inc", "llc", "co", "bank", "of", "and"}
     for job in rows(conn, "jobs", "WHERE start_date = ?", (start_date,)):
         if words & set(re.findall(r"[a-z0-9]+", job["company"].lower())) or key(job["company"]) == key(company):
             job_id = job["id"]
             titles = [job["role"], *job["alt_roles"]]
-            if key(role) not in map(key, titles):
+            if end_date and not job["end_date"]:  # an older resume called this job current; it has ended since
+                update(conn, "jobs", job_id, end_date=end_date)
+                counts["jobs now ended"] += 1
+            same_span = not end_date or not job["end_date"] or end_date == job["end_date"]
+            if same_span and key(role) not in map(key, titles):
                 update(conn, "jobs", job_id, alt_roles=[*job["alt_roles"], role])
                 counts["alternate titles"] += 1
             break
@@ -83,7 +88,7 @@ def merge_job(
             company=company,
             role=role,
             start_date=start_date,
-            end_date=normal_date(end_date),
+            end_date=end_date,
             location=clean(location) or None,
         )
         counts["jobs"] += 1
@@ -104,7 +109,7 @@ def merge_bullet(conn, counts: Counter, job_id: int, content: str, source: str |
     counts["bullets"] += 1
 
 
-def merge_skill(conn, counts: Counter, name, description=None, category=None) -> None:
+def merge_skill(conn, counts: Counter, name, description=None, category=None, hidden=False) -> None:
     name, description = clean(name), clean(description)
     if not name:
         return
@@ -113,11 +118,13 @@ def merge_skill(conn, counts: Counter, name, description=None, category=None) ->
         if key(existing["name"]) == key(name) or same_words:
             counts["duplicates skipped"] += 1
             return
-    insert(conn, "skills", name=name, description=description or None, category=category)
-    counts["skills"] += 1
+    insert(conn, "skills", name=name, description=description or None, category=category, hidden=int(hidden))
+    counts["skills, hidden until you choose them" if hidden else "skills"] += 1
 
 
-def merge_education(conn, counts: Counter, institution, degree=None, field=None, year=None, certification=None) -> None:
+def merge_education(
+    conn, counts: Counter, institution, degree=None, field=None, year=None, certification=None, hidden=False
+) -> None:
     institution, degree = clean(institution), clean(degree)
     if not institution:
         return
@@ -136,8 +143,9 @@ def merge_education(conn, counts: Counter, institution, degree=None, field=None,
         field=clean(field) or None,
         year=clean(year) or None,
         is_certification=int(certification),
+        hidden=int(hidden),
     )
-    counts["education"] += 1
+    counts["education, hidden because unfinished or expired" if hidden else "education"] += 1
 
 
 def merge_volunteer(conn, counts: Counter, organization, role, description=None, start_date=None, end_date=None):

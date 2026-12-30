@@ -16,6 +16,19 @@ uv run resume-manager init
 uv run resume-manager demo --brand all      # see every look with an invented person
 ```
 
+## The web page
+
+```bash
+uv run resume-manager serve          # http://localhost:8431, this computer only
+uv run resume-manager serve --lan    # other devices on your network too, with a passcode
+```
+
+Paste a posting, pick a look from pictures, then edit the lines, swap in others and download the PDF. **My career** is where you add, correct or switch off anything in the pool, or paste rough notes and approve what it finds.
+
+With `--lan` every page needs the passcode in `web-access.json`, beside the database (`~/.local/share/resume-manager/`). It is made on first use; change it there and restart. Traffic is plain HTTP, so use it on a network you trust and never forward the port to the internet.
+
+It is the same on a Raspberry Pi or any small Linux machine: install it there, copy `resume.db` over, and run `serve --lan`. Keep one copy of the database as the real one. Two will drift apart.
+
 ## Fill the pool
 
 ```bash
@@ -26,7 +39,7 @@ uv run resume-manager add "Boring Kafka" --kind talk --venue "Data Day" --year 2
 uv run resume-manager collect notes.txt                # loose notes or a voice transcript
 ```
 
-Importing several resumes merges repeats. `collect` writes `additions.yaml` for you to review, quoting the words each entry came from. Nothing enters the pool until you run `import --yaml additions.yaml`.
+Importing several resumes merges repeats. From LinkedIn, unfinished degrees, expired certificates and the bare skills list come in hidden, so nothing untrue lands on a resume by itself. `collect` writes `additions.yaml` for you to review, quoting the words each entry came from. Nothing enters the pool until you run `import --yaml additions.yaml`.
 
 ```bash
 uv run resume-manager pool                 # browse everything
@@ -88,6 +101,7 @@ The model needs `ANTHROPIC_API_KEY`; `--provider` and `--model` choose another.
 ```bash
 uv run pytest
 uvx ruff check . && uvx ruff format .
+uv run python scripts/make_look_pictures.py   # after changing a look or layout
 ```
 
 ## License

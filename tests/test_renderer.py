@@ -39,6 +39,15 @@ def test_too_much_content_is_trimmed_and_reported(view, tmp_path):
     assert not any("Director" in n for n in notes[:3])  # oldest jobs give way first
 
 
+def test_a_long_sidebar_gives_way_instead_of_the_jobs(view, tmp_path):
+    bullets = [list(j["bullets"]) for j in view["jobs"]]
+    view["certifications"] = [{"degree": f"Certificate {i}", "institution": "Org", "year": "2024"} for i in range(9)]
+    notes = render("brand", view, load_brand(), tmp_path / "r.pdf")
+    text = "".join(PdfReader(tmp_path / "r.pdf").pages[0].extract_text().split())
+    assert len(PdfReader(tmp_path / "r.pdf").pages) == 1 and notes
+    assert all("".join(b.split()) in text for job in bullets for b in job)
+
+
 def test_brand_file_changes_colors_and_page(tmp_path, view):
     (tmp_path / "b.yaml").write_text('colors: {accent: "#ff0000"}\npage: A4\n')
     brand = load_brand(str(tmp_path / "b.yaml"))

@@ -41,6 +41,7 @@ class Plan(BaseModel):
     summary: str = ""
     jobs: list[Job] = []
     skill_ids: list[int] = []
+    tool_ids: list[int] = []
     volunteer_ids: list[int] = []
     extra_ids: list[int] = []
     questions: list[Question] = []
@@ -70,6 +71,11 @@ class Tailored(BaseModel):
     checked_by_model: bool = True
 
 
+def is_tool(skill: dict) -> bool:
+    """Languages and software are printed as one line of names, apart from the strengths."""
+    return skill.get("category") == "technical"
+
+
 def for_model(content: dict) -> dict:
     """What the model is allowed to see: the career, never name, email, phone, address or links."""
     return {
@@ -89,7 +95,12 @@ def for_model(content: dict) -> dict:
             }
             for j in content["jobs"]
         ],
-        "skills": [{"id": s["id"], "name": s["name"], "description": s["description"]} for s in content["skills"]],
+        "skills": [
+            {"id": s["id"], "name": s["name"], "description": s["description"]}
+            for s in content["skills"]
+            if not is_tool(s)
+        ],
+        "tools": [{"id": s["id"], "name": s["name"]} for s in content["skills"] if is_tool(s)],
         "education": [{k: e.get(k) for k in ("institution", "degree", "field", "year")} for e in content["education"]],
         "volunteer": [
             {k: v.get(k) for k in ("id", "organization", "role", "description")} for v in content["volunteer"]
@@ -181,9 +192,11 @@ def _complete(plan: Plan, content: dict, rewrite: bool) -> Plan:
         pick.bullets = kept
         jobs.append(pick)
     plan.jobs = jobs
-    skills = {s["id"] for s in content["skills"]}
+    skills = {s["id"] for s in content["skills"] if not is_tool(s)}
+    tools = {s["id"] for s in content["skills"] if is_tool(s)}
     volunteer = {v["id"] for v in content["volunteer"]}
     plan.skill_ids = [i for i in dict.fromkeys(plan.skill_ids) if i in skills]
+    plan.tool_ids = [i for i in dict.fromkeys(plan.tool_ids) if i in tools]
     plan.volunteer_ids = [i for i in dict.fromkeys(plan.volunteer_ids) if i in volunteer]
     extras = {x["id"] for x in content.get("extras", [])}
     plan.extra_ids = [i for i in dict.fromkeys(plan.extra_ids) if i in extras]
@@ -255,6 +268,7 @@ def untailored(content: dict) -> Plan:
         summary=content["profile"].get("summary") or "",
         jobs=[Job(job_id=j["id"], bullets=[Bullet(id=b["id"]) for b in j["bullets"]]) for j in content["jobs"]],
         skill_ids=[s["id"] for s in content["skills"]],
+        tool_ids=[s["id"] for s in content["skills"]],
         volunteer_ids=[v["id"] for v in content["volunteer"]],
         extra_ids=[x["id"] for x in content.get("extras", [])],
     )

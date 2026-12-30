@@ -24,7 +24,7 @@ b { font-weight: inherit; }
   <p class="contacts contacts-row">{{ parts.contacts_row(contacts) }}</p>
 </header>
 {% if summary %}<section><h2>Summary</h2><p>{{ summary }}</p></section>{% endif %}
-{% if skills %}<section><h2>Skills</h2><p>{% for s in skills %}{{ s.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p></section>{% endif %}
+{% if skills or tools %}<section><h2>Skills</h2><p>{{ ((skills | map(attribute="name") | list) + tools) | join(", ") }}</p></section>{% endif %}
 <section><h2>Experience</h2>{{ parts.job_list(jobs) }}</section>
 {% if education %}<section><h2>Education</h2>{% for e in education %}<p class="item">{% if e.degree %}{{ e.degree }}{% if e.field %}, {{ e.field }}{% endif %}, {% endif %}{{ e.institution }}{% if e.year %}, {{ e.year }}{% endif %}</p>{% endfor %}</section>{% endif %}
 {% if certifications %}<section><h2>Certifications</h2>{% for e in certifications %}<p class="item">{{ e.degree }}, {{ e.institution }}</p>{% endfor %}</section>{% endif %}
