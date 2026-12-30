@@ -28,7 +28,8 @@ class Made:
 
 
 def output_base() -> Path:
-    return Path(os.getenv("RESUME_MANAGER_OUTPUT", "~/Documents/resume/tailored")).expanduser()
+    """Beside the database. Not ~/Documents: macOS blocks background services there."""
+    return Path(os.getenv("RESUME_MANAGER_OUTPUT", "~/.local/share/resume-manager/resumes")).expanduser()
 
 
 def file_stem(content: dict, role: str) -> str:

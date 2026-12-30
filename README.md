@@ -27,7 +27,9 @@ Paste a posting, pick a look from pictures, then edit the lines, swap in others 
 
 With `--lan` every page needs the passcode in `web-access.json`, beside the database (`~/.local/share/resume-manager/`). It is made on first use; change it there and restart. Traffic is plain HTTP, so use it on a network you trust and never forward the port to the internet.
 
-It is the same on a Raspberry Pi or any small Linux machine: install it there, copy `resume.db` over, and run `serve --lan`. Keep one copy of the database as the real one. Two will drift apart.
+It is the same on a Raspberry Pi or any small Linux machine: install it there, copy `resume.db` over, and run `serve --lan`. The PDF browser needs system libraries there: `python -m playwright install --with-deps chromium`. Keep one copy of the database as the real one. Two will drift apart.
+
+macOS stops background services from opening `~/Documents` until someone clicks Allow, so keep `$RESUME_MANAGER_OUTPUT` out of there if you run the page as one.
 
 ## Fill the pool
 
@@ -59,7 +61,7 @@ uv run resume-manager generate posting.txt --template all --target-questions "Bi
 uv run resume-manager generate             # a general resume, no AI
 ```
 
-Each run makes a folder in `~/Documents/resume/tailored/` (or `$RESUME_MANAGER_OUTPUT`) with the PDF, `review.md`, the posting and `plan.json`. **Read `review.md` before you send anything.** To change wording or the look, edit `plan.json` and run `resume-manager render plan.json --brand signal`.
+Each run makes a folder in `~/.local/share/resume-manager/resumes/` (or `$RESUME_MANAGER_OUTPUT`) with the PDF, `review.md`, the posting and `plan.json`. **Read `review.md` before you send anything.** To change wording or the look, edit `plan.json` and run `resume-manager render plan.json --brand signal`.
 
 ## Looks
 
